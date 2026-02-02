@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario de Clases 2026-1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .schedule-container {
+            padding: 30px;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .schedule-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .schedule-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+            vertical-align: top;
+            min-height: 60px;
+            background: white;
+        }
+        
+        .time-cell {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9em;
+            width: 100px;
+        }
+        
+        .class-block {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 2px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .class-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        
+        .class-block.type1 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .class-block.type2 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .class-block.type3 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .class-block.type4 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+        
+        .class-block.type5 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+        
+        .class-block.type6 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+        }
+        
+        .class-name {
+            font-weight: 700;
+            font-size: 0.95em;
+            margin-bottom: 4px;
+        }
+        
+        .class-details {
+            font-size: 0.8em;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+        
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .legend h3 {
+            margin-bottom: 15px;
+            color: #495057;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .legend-text {
+            font-size: 0.9em;
+            color: #495057;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .class-block {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .schedule-table {
+                font-size: 0.8em;
+            }
+            .class-name {
+                font-size: 0.85em;
+            }
+            .class-details {
+                font-size: 0.75em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Horario de Clases</h1>
+            <p>Período 2026-1 | Pregrado Tradicional</p>
+        </div>
+        
+        <div class="schedule-container">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miércoles</th>
+                        <th>Jueves</th>
+                        <th>Viernes</th>
+                        <th>Sábado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-cell">10:50 - 12:20</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type2">
+                                <div class="class-name">CAPSTONE PROJECT SISTEMAS</div>
+                                <div class="class-details">10:50 - 12:20<br>📍 Salón B303 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">12:30 - 14:00</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type2">
+                                <div class="class-name">CAPSTONE PROJECT SISTEMAS</div>
+                                <div class="class-details">12:30 - 14:00<br>📍 Salón B303 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">14:30 - 16:00</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type1">
+                                <div class="class-name">CALIDAD Y PRUEBAS DE SOFTWARE</div>
+                                <div class="class-details">14:30 - 16:00<br>📍 Salón A403 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">16:10 - 17:40</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type1">
+                                <div class="class-name">CALIDAD Y PRUEBAS DE SOFTWARE</div>
+                                <div class="class-details">16:10 - 17:40<br>📍 Salón A403 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">17:50 - 19:20</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type1">
+                                <div class="class-name">CALIDAD Y PRUEBAS DE SOFTWARE</div>
+                                <div class="class-details">17:50 - 19:20<br>📍 Salón A403 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">19:30 - 21:00</td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type3">
+                                <div class="class-name">E-BUSINESS Y ANALÍTICA WEB</div>
+                                <div class="class-details">19:30 - 21:00<br>📍 Salón B203 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type4">
+                                <div class="class-name">SEGURIDAD INFORMÁTICA</div>
+                                <div class="class-details">19:30 - 21:00<br>📍 Salón A401 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">21:10 - 22:40</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <div class="class-block type4">
+                                <div class="class-name">SEGURIDAD INFORMÁTICA</div>
+                                <div class="class-details">21:10 - 22:40<br>📍 Salón A401 - Trujillo San Isidro</div>
+                            </div>
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="legend">
+                <h3>📋 Resumen de Cursos</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        <div class="legend-text"><strong>CALIDAD Y PRUEBAS DE SOFTWARE</strong><br>Viernes 14:30-19:20 | Salón A403<br>Docente: Carlos Alberto Chiriños Mundaca</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                        <div class="legend-text"><strong>CAPSTONE PROJECT SISTEMAS</strong><br>Sábado 10:50-14:00 | Salón B303<br>Docente: Jose Alberto Gomez Avila</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                        <div class="legend-text"><strong>E-BUSINESS Y ANALÍTICA WEB</strong><br>Martes 19:30-21:00 | Salón B203<br>Docente: Jose Humberto Vasquez Pereyra</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                        <div class="legend-text"><strong>SEGURIDAD INFORMÁTICA</strong><br>Jueves 19:30-22:40 | Salón A401<br>Docente: Edwin Raul Mendoza Torres</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
